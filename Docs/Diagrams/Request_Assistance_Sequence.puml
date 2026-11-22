@@ -1,0 +1,68 @@
+@startuml
+title CarSOS - Roadside Assistance Request Lifecycle
+
+actor Driver
+participant "CarSOS Web System" as System
+database Database as DB
+actor "Service Provider" as Provider
+
+== Submit Assistance Request ==
+
+Driver -> System : Submit assistance request
+System -> Driver : Request breakdown type and location
+Driver -> System : Submit breakdown type and location
+
+System -> System : Validate request data
+
+alt Invalid request data
+    System --> Driver : Display validation errors
+else Valid request data
+    System -> DB : Save request (Pending)
+    DB --> System : Request saved
+    System --> Driver : Confirm request submission
+
+    System -> Provider : Notify available provider
+
+    == Provider Response ==
+
+    alt Provider accepts request
+        Provider -> System : Accept request
+        System -> DB : Update status (Accepted)
+        DB --> System : Status updated
+        System --> Driver : Notify request acceptance
+
+        opt Driver tracks request
+            Driver -> System : Track request
+            System -> DB : Retrieve request status
+            DB --> System : Return status
+            System --> Driver : Display current status
+        end
+
+        == Assistance Process ==
+
+        Provider -> System : Update status (In Progress)
+        System -> DB : Update request status
+        DB --> System : Status updated
+        System --> Driver : Notify status update
+
+        Provider -> System : Complete assistance
+        System -> DB : Update status (Completed)
+        DB --> System : Status updated
+        System --> Driver : Notify completion
+
+    else Provider rejects request
+        Provider -> System : Reject request
+        System -> DB : Update provider response
+        DB --> System : Response saved
+        System --> Driver : Notify rejection / awaiting another provider
+    end
+
+    opt Driver cancels request before completion
+        Driver -> System : Cancel request
+        System -> DB : Update status (Cancelled)
+        DB --> System : Status updated
+        System --> Driver : Confirm cancellation
+    end
+end
+
+@enduml

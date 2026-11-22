@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+
+actor Driver
+actor "Service Provider" as Provider
+actor Admin
+
+rectangle "CarSOS System" {
+
+  usecase "Register Account" as UC1
+  usecase "Login" as UC2
+
+  usecase "Request Roadside Assistance" as UC3
+  usecase "Select Breakdown Type" as UC4
+  usecase "Provide Location" as UC5
+  usecase "Track Request Status" as UC6
+  usecase "Cancel Request" as UC7
+
+  usecase "View Available Requests" as UC8
+  usecase "Accept Request" as UC9
+  usecase "Reject Request" as UC10
+  usecase "Update Request Status" as UC11
+  usecase "Complete Assistance" as UC12
+
+  usecase "Manage Users" as UC13
+  usecase "Manage Service Providers" as UC14
+  usecase "Monitor Assistance Requests" as UC15
+}
+
+Driver --> UC1
+Driver --> UC2
+Driver --> UC3
+Driver --> UC6
+Driver --> UC7
+
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+
+Provider --> UC1
+Provider --> UC2
+Provider --> UC8
+Provider --> UC9
+Provider --> UC10
+Provider --> UC11
+Provider --> UC12
+
+Admin --> UC2
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+
+@enduml
