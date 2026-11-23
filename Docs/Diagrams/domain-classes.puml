@@ -1,0 +1,67 @@
+@startuml DomainClasses
+
+skinparam classAttributeIconSize 0
+
+class Customer {
+    - customerId: int
+    - name: String
+    - email: String
+    - phone: String
+}
+
+class Vehicle {
+    - vehicleId: int
+    - plateNumber: String
+    - model: String
+    - year: int
+}
+
+class AssistanceRequest {
+    - requestId: int
+    - description: String
+    - location: String
+    - status: String
+    - createdAt: Date
+}
+
+class CenterEmployee {
+    - employeeId: int
+    - name: String
+    - email: String
+}
+
+class ServiceProvider {
+    - providerId: int
+    - name: String
+    - phone: String
+}
+
+class Worker {
+    - workerId: int
+    - name: String
+    - phone: String
+}
+
+class Admin {
+    - adminId: int
+    - name: String
+    - email: String
+}
+
+class Rating {
+    - ratingId: int
+    - score: int
+    - comment: String
+}
+
+Customer "1" -- "0..*" Vehicle : owns
+Customer "1" -- "0..*" AssistanceRequest : submits
+Vehicle "1" -- "0..*" AssistanceRequest : used for
+CenterEmployee "1" -- "0..*" AssistanceRequest : reviews
+ServiceProvider "1" -- "0..*" AssistanceRequest : handles
+ServiceProvider "1" -- "0..*" Worker : employs
+Worker "1" -- "0..*" AssistanceRequest : assigned to
+AssistanceRequest "1" -- "0..1" Rating : receives
+Customer "1" -- "0..*" Rating : gives
+
+@enduml
