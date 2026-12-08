@@ -7,61 +7,67 @@ class Customer {
     - name: String
     - email: String
     - phone: String
-}
-
-class Vehicle {
-    - vehicleId: int
-    - plateNumber: String
-    - model: String
-    - year: int
+    - role: CUSTOMER
 }
 
 class AssistanceRequest {
     - requestId: int
-    - description: String
-    - location: String
-    - status: String
-    - createdAt: Date
-}
-
-class CenterEmployee {
-    - employeeId: int
-    - name: String
-    - email: String
+    - carInfo: String
+    - problemDescription: String
+    - latitude: double
+    - longitude: double
+    - address: String
+    - status: RequestStatus
+    - createdAt: DateTime
+    - diagnosticOptionId: Integer
+    - serviceType: ServiceType
 }
 
 class ServiceProvider {
     - providerId: int
     - name: String
+    - email: String
     - phone: String
+    - role: PROVIDER
 }
 
 class Worker {
     - workerId: int
     - name: String
-    - phone: String
-}
-
-class Admin {
-    - adminId: int
-    - name: String
     - email: String
+    - phone: String
+    - role: WORKER
 }
 
-class Rating {
-    - ratingId: int
-    - score: int
-    - comment: String
+class DiagnosticOption {
+    - diagnosticOptionId: int
+    - name: String
+    - serviceType: ServiceType
 }
 
-Customer "1" -- "0..*" Vehicle : owns
+enum RequestStatus {
+    PENDING
+    ACCEPTED
+    REJECTED
+    ASSIGNED
+}
+
+enum ServiceType {
+    BATTERY
+    TIRE
+    FUEL
+    TOWING
+    GENERAL
+}
+
 Customer "1" -- "0..*" AssistanceRequest : submits
-Vehicle "1" -- "0..*" AssistanceRequest : used for
-CenterEmployee "1" -- "0..*" AssistanceRequest : reviews
-ServiceProvider "1" -- "0..*" AssistanceRequest : handles
+
+ServiceProvider "1" -- "0..*" AssistanceRequest : reviews
+
 ServiceProvider "1" -- "0..*" Worker : employs
-Worker "1" -- "0..*" AssistanceRequest : assigned to
-AssistanceRequest "1" -- "0..1" Rating : receives
-Customer "1" -- "0..*" Rating : gives
+
+Worker "0..1" -- "0..*" AssistanceRequest : assigned to
+
+DiagnosticOption "0..1" -- "0..*" AssistanceRequest : selected for
 
 @enduml

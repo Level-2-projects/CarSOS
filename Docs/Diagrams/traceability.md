@@ -1,22 +1,25 @@
 # Requirements Traceability
 
-This document maps the main CarSOS system requirements to their related UML diagrams and use case descriptions.
+This document maps the 8 approved CarSOS User Stories to their related UML diagrams and use case descriptions.
 
-| ID | Requirement | Use Case Diagram | Domain Class Diagram | Use Case Description |
-|---|---|---|---|---|
-| R1 | Customer Registration and Login | Register Account, Login | Customer | Not covered |
-| R2 | Submit Roadside Assistance Request | Submit Assistance Request | Customer, AssistanceRequest, Vehicle | Submit Assistance Request |
-| R3 | Provide Customer Location | Provide Location | AssistanceRequest | Submit Assistance Request |
-| R4 | Diagnose Vehicle Problem | Diagnose Problem | AssistanceRequest | Submit Assistance Request |
-| R5 | Track Assistance Request | Track Request | AssistanceRequest | Not covered |
-| R6 | Review and Manage Requests | Review Request, Accept Request, Reject Request | CenterEmployee, AssistanceRequest | Not covered |
-| R7 | Assign Service Provider | Assign Service Provider | CenterEmployee, ServiceProvider, AssistanceRequest | Not covered |
-| R8 | Handle Assigned Requests | View Assigned Request, Update Request Status | ServiceProvider, Worker, AssistanceRequest | Not covered |
-| R9 | Manage Users and Providers | Manage Users, Manage Providers | Admin, Customer, ServiceProvider | Not covered |
-| R10 | Rate Completed Service | Not shown | Customer, Rating, AssistanceRequest | Not covered |
+| ID | Requirement | User Story | Use Case Diagram | Domain Class Diagram | Use Case Description |
+|---|---|---|---|---|---|
+| R1 | Customer Registration | US-01 | Register Account | Customer | Not covered |
+| R2 | Customer Login | US-02 | Login | Customer | Not covered |
+| R3 | Submit Assistance Request | US-03 | Submit Assistance Request | Customer, AssistanceRequest | Submit Assistance Request |
+| R4 | Select Problem from Diagnostic Options | US-04 | Select Problem from Diagnostic Options | AssistanceRequest, DiagnosticOption | Submit Assistance Request |
+| R5 | Review Assistance Requests | US-05 | Review Assistance Requests | ServiceProvider, AssistanceRequest | Not covered |
+| R6 | Accept or Reject Request | US-06 | Accept Request, Reject Request | ServiceProvider, AssistanceRequest | Not covered |
+| R7 | Assign Worker | US-07 | Assign Worker | ServiceProvider, Worker, AssistanceRequest | Not covered |
+| R8 | View Assigned Request | US-08 | View Assigned Request | Worker, AssistanceRequest | Not covered |
 
 ## Notes
-- The Use Case Diagram represents the main interactions between actors and the CarSOS system.
-- The Domain Class Diagram represents the main entities and their relationships.
-- The Use Case Description explains the Submit Assistance Request process in detail.
-- Requirements should be reviewed against the final approved project User Stories.
+
+- The Use Case Diagram represents the main interactions between Customer, Service Provider, and Worker.
+- The Domain Class Diagram represents the main system entities and their relationships.
+- The Submit Assistance Request Use Case Description explains the request submission process in detail.
+- Diagnostic options are optional.
+- New assistance requests have the PENDING status.
+- Service Providers review requests, accept or reject them, and assign Workers.
+- Workers can view their assigned requests.
+- All requirements are based on the 8 approved CarSOS User Stories.

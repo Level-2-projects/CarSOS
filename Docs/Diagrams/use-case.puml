@@ -5,81 +5,38 @@ left to right direction
 skinparam nodesep 60
 skinparam ranksep 60
 
-' ================= ACTORS =================
-
 actor Customer
-actor "Center Employee" as Employee
-actor "Service Provider" as Provider
-actor Admin
-
-' ================= SYSTEM BOUNDARY =================
+actor "Service Provider (Center)" as Provider
+actor Worker
 
 rectangle "Car SOS System" {
-
-    ' -------- Customer Use Cases --------
 
     usecase "Register Account" as UC1
     usecase "Login" as UC2
     usecase "Submit Assistance Request" as UC3
     usecase "Provide Location" as UC4
-    usecase "Diagnose Problem" as UC5
-    usecase "Track Request" as UC6
+    usecase "Select Problem from Diagnostic Options" as UC5
 
-    ' -------- Center Employee Use Cases --------
+    usecase "Review Assistance Requests" as UC6
+    usecase "Accept Request" as UC7
+    usecase "Reject Request" as UC8
+    usecase "Assign Worker" as UC9
 
-    usecase "Review Request" as UC7
-    usecase "Accept Request" as UC8
-    usecase "Reject Request" as UC9
-    usecase "Assign Service Provider" as UC10
-
-    ' -------- Service Provider Use Cases --------
-
-    usecase "View Assigned Request" as UC11
-    usecase "Update Request Status" as UC12
-
-    ' -------- Admin Use Cases --------
-
-    usecase "Manage Users" as UC13
-    usecase "Manage Providers" as UC14
-    usecase "Monitor Requests" as UC15
+    usecase "View Assigned Request" as UC10
 }
-
-' ================= CUSTOMER CONNECTIONS =================
 
 Customer -- UC1
 Customer -- UC2
 Customer -- UC3
-Customer -- UC5
-Customer -- UC6
 
-' ================= EMPLOYEE CONNECTIONS =================
+Provider -- UC6
+Provider -- UC7
+Provider -- UC8
+Provider -- UC9
 
-Employee -- UC2
-Employee -- UC7
-Employee -- UC8
-Employee -- UC9
-Employee -- UC10
-
-' ================= PROVIDER CONNECTIONS =================
-
-Provider -- UC2
-Provider -- UC11
-Provider -- UC12
-
-' ================= ADMIN CONNECTIONS =================
-
-Admin -- UC2
-Admin -- UC13
-Admin -- UC14
-Admin -- UC15
-
-' ================= INCLUDE RELATIONSHIPS =================
+Worker -- UC10
 
 UC3 ..> UC4 : <<include>>
-UC8 ..> UC10 : <<include>>
-
-' ================= EXTEND RELATIONSHIP =================
-
-UC5 ..> UC3 : <<extend>> [if problem is unknown]
+UC5 ..> UC3 : <<extend>>
 
 @enduml
