@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - New Request</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="dashboard.html" class="logo">Car<span>SOS</span></a>
+
+        <nav class="main-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="services.html">Services</a>
+            <a href="new-request.html" class="active">New Request</a>
+        </nav>
+
+        <div class="header-user">
+            <span data-user-name>Guest</span>
+            <a href="index.html" class="logout-btn">Log out</a>
+        </div>
+    </header>
+
+    <main class="page-container new-request-content">
+
+        <h2>Submit Assistance Request</h2>
+
+        <form class="request-form" id="assistanceForm">
+
+            <div class="request-field">
+                <label>Service Type</label>
+
+                <div class="selected-service">
+                    <span class="service-icon">▣</span>
+                    <strong id="selectedService">Battery</strong>
+                    <a href="services.html">Change</a>
+                </div>
+            </div>
+
+            <div class="request-field">
+                <label for="carInfo">Car Information</label>
+                <input
+                    type="text"
+                    id="carInfo"
+                    placeholder="e.g. Toyota Corolla 2019"
+                    required
+                >
+            </div>
+
+            <div class="request-field">
+                <label for="problemDescription">Problem Description</label>
+                <textarea
+                    id="problemDescription"
+                    rows="3"
+                    placeholder="Describe your problem..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="request-field">
+                <label>Location</label>
+
+                <button type="button" class="gps-btn" id="gpsButton">
+                    ✓ GPS captured
+                </button>
+
+                <p class="gps-coordinates" id="gpsCoordinates">
+                    Location not captured yet
+                </p>
+
+                <input
+                    type="text"
+                    id="manualAddress"
+                    placeholder="Or enter address manually"
+                >
+
+                <small class="location-note">
+                    The nearest center is selected automatically when GPS coordinates are available.
+                </small>
+            </div>
+
+            <div class="request-field">
+                <label for="diagnosticOption">Diagnostic Option (optional)</label>
+
+                <select id="diagnosticOption">
+                    <option value="None">None</option>
+                    <option value="Battery">Battery</option>
+                    <option value="Engine">Engine</option>
+                    <option value="Tires">Tires</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary submit-request-btn">
+                Submit Request
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

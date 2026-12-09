@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Provider Request Details</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="provider-page">
+
+    <header class="provider-header">
+        <a href="provider-dashboard.html" class="logo">Car<span>SOS</span></a>
+        <div class="provider-header-right">
+            <span>Nile Road Assist</span>
+            <a href="provider-login.html" class="logout-btn">Log out</a>
+        </div>
+    </header>
+
+    <div class="provider-layout">
+        <aside class="provider-sidebar">
+            <a href="provider-dashboard.html">Dashboard</a>
+            <a href="provider-incoming-requests.html" class="active">Incoming Requests</a>
+        </aside>
+
+        <main class="provider-main">
+            <a href="provider-incoming-requests.html" class="back-link">
+                ← Incoming Requests
+            </a>
+
+            <h2>Request #1001</h2>
+
+            <section class="provider-detail-grid">
+
+                <article class="details-card">
+                    <h3>Request</h3>
+
+                    <div class="detail-row">
+                        <span>Request ID</span>
+                        <strong>#1001</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Service Type</span>
+                        <strong>Battery</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Status</span>
+                        <span class="status pending">PENDING</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Created</span>
+                        <strong>2026-12-08 09:40</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Customer</span>
+                        <strong>Loading customer information...</strong>
+                    </div>
+                </article>
+
+                <article class="details-card">
+                    <h3>Vehicle & Problem</h3>
+
+                    <div class="detail-row">
+                        <span>Car Information</span>
+                        <strong>Toyota Corolla 2019</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Problem</span>
+                        <strong>Engine will not start, lights are dim.</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Diagnostic Option</span>
+                        <strong>None selected</strong>
+                    </div>
+                </article>
+
+                <article class="details-card">
+                    <h3>Location</h3>
+
+                    <div class="detail-row">
+                        <span>Address</span>
+                        <strong>Tahrir Square, Cairo</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>GPS</span>
+                        <strong>30.0444, 31.2357</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Selected Center</span>
+                        <strong>Nile Road Assist Center</strong>
+                    </div>
+                </article>
+
+            </section>
+
+            <div class="request-actions">
+                <button class="btn-primary" id="acceptRequest">ACCEPT REQUEST</button>
+                <button class="reject-btn" id="rejectRequest">REJECT REQUEST</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

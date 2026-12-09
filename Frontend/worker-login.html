@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Worker Login</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-intro">
+            <div class="intro-content">
+                <h1>Car<span>SOS</span></h1>
+                <h2>Roadside help, organized.</h2>
+                <p>Request assistance, follow the status, and get a worker to your location.</p>
+            </div>
+        </section>
+
+        <section class="login-section">
+            <div class="login-card">
+                <h2>Worker Portal Login</h2>
+
+                <form id="workerLoginForm">
+                    <div class="form-group">
+                        <label for="workerEmail">Email</label>
+                        <input type="email" id="workerEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workerPassword">Password</label>
+                        <input type="password" id="workerPassword" required>
+                    </div>
+
+                    <div class="show-password">
+                        <input type="checkbox" id="workerShowPassword">
+                        <label for="workerShowPassword">Show password</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <p class="demo-text">Demo: omar@carsos.com / pass1234</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

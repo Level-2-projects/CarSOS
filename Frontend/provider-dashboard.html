@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Provider Dashboard</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="provider-page">
+
+    <header class="provider-header">
+        <a href="provider-dashboard.html" class="logo">Car<span>SOS</span></a>
+        <div class="provider-header-right">
+            <span>Nile Road Assist</span>
+            <a href="provider-login.html" class="logout-btn">Log out</a>
+        </div>
+    </header>
+
+    <div class="provider-layout">
+        <aside class="provider-sidebar">
+            <a href="provider-dashboard.html" class="active">Dashboard</a>
+            <a href="provider-incoming-requests.html">Incoming Requests</a>
+        </aside>
+
+        <main class="provider-main">
+            <h2>Nile Road Assist Center</h2>
+            <p class="page-subtitle">Welcome back. Here is your request overview.</p>
+
+            <section class="provider-stats">
+                <div class="stat-card">
+                    <span>PENDING</span>
+                    <strong>2</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>ACCEPTED</span>
+                    <strong>1</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>REJECTED</span>
+                    <strong>1</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>ASSIGNED</span>
+                    <strong>1</strong>
+                </div>
+            </section>
+
+            <a href="provider-incoming-requests.html" class="btn-primary">
+                Incoming Requests
+            </a>
+        </main>
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

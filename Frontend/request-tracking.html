@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Request Tracking</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="dashboard.html" class="logo">Car<span>SOS</span></a>
+
+        <nav class="main-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="services.html">Services</a>
+            <a href="new-request.html">New Request</a>
+        </nav>
+
+        <div class="header-user">
+            <span data-user-name>Guest</span>
+            <a href="index.html" class="logout-btn">Log out</a>
+        </div>
+    </header>
+
+    <main class="page-container tracking-page">
+
+        <a href="request-details.html" class="back-link">← Request Details</a>
+
+        <h2 id="trackingTitle">Tracking #1003</h2>
+
+        <section id="trackingProgress" class="tracking-progress">
+            <div class="progress-steps">
+                <span class="progress-step completed">Submitted</span>
+                <span class="progress-step completed">Accepted</span>
+                <span class="progress-step completed">Assigned</span>
+            </div>
+
+            <p>
+                A worker has been assigned:
+                <strong>Omar Hassan (Battery &amp; Electrical).</strong>
+            </p>
+        </section>
+
+        <section id="rejectedMessage" class="rejected-message" hidden>
+            <span class="status rejected">REJECTED</span>
+
+            <p>
+                The provider rejected this request.
+                You can submit a new request from the services page.
+            </p>
+
+            <a href="services.html" class="banner-btn">New Request</a>
+        </section>
+
+        <div class="details-grid tracking-grid">
+
+            <section class="details-card">
+                <h3>Request</h3>
+
+                <div class="detail-row">
+                    <span>Request ID</span>
+                    <strong id="trackingId">#1003</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Service Type</span>
+                    <strong id="trackingService">Fuel</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Status</span>
+                    <strong>
+                        <span id="trackingStatus" class="status assigned">ASSIGNED</span>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Created</span>
+                    <strong id="trackingDate">2026-12-06 14:25</strong>
+                </div>
+            </section>
+
+            <section class="details-card">
+                <h3>Vehicle &amp; Problem</h3>
+
+                <div class="detail-row">
+                    <span>Car Information</span>
+                    <strong>Toyota Corolla 2019</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Problem</span>
+                    <strong id="trackingProblem">Ran out of fuel on the highway.</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Diagnostic Option</span>
+                    <strong>None selected</strong>
+                </div>
+            </section>
+
+            <section class="details-card">
+                <h3>Location</h3>
+
+                <div class="detail-row">
+                    <span>Address</span>
+                    <strong id="trackingAddress">Cairo-Alex Desert Road</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>GPS</span>
+                    <strong>30.0444, 31.2357</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Selected Center</span>
+                    <strong>Nile Road Assist Center</strong>
+                </div>
+
+                <div class="detail-row" id="assignedWorkerRow">
+                    <span>Assigned Worker</span>
+                    <strong>Omar Hassan - Battery &amp; Electrical</strong>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

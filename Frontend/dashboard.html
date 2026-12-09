@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Dashboard</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="dashboard.html" class="logo">Car<span>SOS</span></a>
+
+        <nav class="main-nav">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="services.html">Services</a>
+            <a href="new-request.html">New Request</a>
+        </nav>
+
+        <div class="header-user">
+            <span data-user-name>Guest</span>
+            <a href="index.html" class="logout-btn">Log out</a>
+        </div>
+    </header>
+
+    <main class="page-container dashboard-content">
+
+        <h2>Welcome, <span data-user-first-name>Guest</span></h2>
+
+        <section class="roadside-banner">
+            <div>
+                <h3>Stuck on the road?</h3>
+                <a href="services.html" class="banner-btn">Request Assistance</a>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h3 class="section-title">Quick services</h3>
+
+            <div class="quick-services">
+                <a href="new-request.html?service=Battery" class="quick-service">
+                    <span class="service-icon">▣</span>
+                    <span>Battery</span>
+                </a>
+
+                <a href="new-request.html?service=Tire" class="quick-service">
+                    <span class="service-icon">◎</span>
+                    <span>Tire</span>
+                </a>
+
+                <a href="new-request.html?service=Fuel" class="quick-service">
+                    <span class="service-icon">⛽</span>
+                    <span>Fuel</span>
+                </a>
+
+                <a href="new-request.html?service=Towing" class="quick-service">
+                    <span class="service-icon">▰</span>
+                    <span>Towing</span>
+                </a>
+
+                <a href="new-request.html?service=General%20Assistance" class="quick-service">
+                    <span class="service-icon">🔧</span>
+                    <span>General Assistance</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h3 class="section-title">Recent requests</h3>
+
+            <div class="request-list">
+
+                <article class="request-item">
+                    <div class="request-info">
+                        <strong>▣ &nbsp; #1001 - Battery</strong>
+                        <small>Tahrir Square, Cairo · 2026-12-08 09:40</small>
+                    </div>
+                    <span class="status pending">PENDING</span>
+                    <a href="request-details.html" class="details-btn">View Details</a>
+                </article>
+
+                <article class="request-item">
+                    <div class="request-info">
+                        <strong>◎ &nbsp; #1002 - Tire</strong>
+                        <small>Ring Road, Maadi · 2026-12-07 18:10</small>
+                    </div>
+                    <span class="status accepted">ACCEPTED</span>
+                    <a href="request-details.html" class="details-btn">View Details</a>
+                </article>
+
+                <article class="request-item">
+                    <div class="request-info">
+                        <strong>⛽ &nbsp; #1003 - Fuel</strong>
+                        <small>Cairo-Alex Desert Road · 2026-12-06 14:25</small>
+                    </div>
+                    <span class="status assigned">ASSIGNED</span>
+                    <a href="request-tracking.html" class="details-btn">View Details</a>
+                </article>
+
+                <article class="request-item">
+                    <div class="request-info">
+                        <strong>▰ &nbsp; #1004 - Towing</strong>
+                        <small>Nasr City, Cairo · 2026-12-05 11:00</small>
+                    </div>
+                    <span class="status rejected">REJECTED</span>
+                    <a href="request-tracking.html?status=REJECTED" class="details-btn">View Details</a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>

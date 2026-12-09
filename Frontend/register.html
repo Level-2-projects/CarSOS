@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSOS - Register</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <main class="register-page">
+
+        <section class="register-intro">
+            <div class="intro-content">
+                <h1>Car<span>SOS</span></h1>
+                <h2>Create your account</h2>
+                <p>
+                    Request assistance, follow the status,
+                    and get a worker to your location.
+                </p>
+            </div>
+        </section>
+
+        <section class="register-section">
+            <div class="register-card">
+
+                <h2>Register</h2>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+
+                    <div class="show-password">
+                        <input type="checkbox" id="registerShowPassword">
+                        <label for="registerShowPassword">Show password</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="register-login-link">
+                    Have an account?
+                    <a href="index.html">Login</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
