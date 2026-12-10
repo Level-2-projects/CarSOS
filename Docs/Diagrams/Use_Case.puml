@@ -1,52 +1,74 @@
 @startuml
-left to right direction
+title CarSOS - Assistance Request Lifecycle
 
-actor Driver
-actor "Service Provider" as Provider
-actor Admin
+actor Customer
+participant "CarSOS Web System" as System
+database Database as DB
+actor "Service Provider\n(Car Maintenance Center)" as Center
+actor Worker
 
-rectangle "CarSOS System" {
+note over Customer, System
+Precondition: Customer is registered and logged in
+end note
 
-  usecase "Register Account" as UC1
-  usecase "Login" as UC2
+== Submit Assistance Request ==
 
-  usecase "Request Roadside Assistance" as UC3
-  usecase "Select Breakdown Type" as UC4
-  usecase "Provide Location" as UC5
-  usecase "Track Request Status" as UC6
-  usecase "Cancel Request" as UC7
+Customer -> System : Submit assistance request
 
-  usecase "View Available Requests" as UC8
-  usecase "Accept Request" as UC9
-  usecase "Reject Request" as UC10
-  usecase "Update Request Status" as UC11
-  usecase "Complete Assistance" as UC12
+System --> Customer : Request problem details and location
 
-  usecase "Manage Users" as UC13
-  usecase "Manage Service Providers" as UC14
-  usecase "Monitor Assistance Requests" as UC15
-}
+alt Customer knows the exact problem
+    Customer -> System : Provide problem details and location
 
-Driver --> UC1
-Driver --> UC2
-Driver --> UC3
-Driver --> UC6
-Driver --> UC7
+else Customer does not know the exact cause
+    System --> Customer : Display predefined diagnostic options
+    Customer -> System : Select problem from diagnostic options
+    Customer -> System : Provide location
+end
 
-UC3 ..> UC4 : <<include>>
-UC3 ..> UC5 : <<include>>
+System -> DB : Save assistance request
+DB --> System : Request saved
 
-Provider --> UC1
-Provider --> UC2
-Provider --> UC8
-Provider --> UC9
-Provider --> UC10
-Provider --> UC11
-Provider --> UC12
+System --> Customer : Confirm request submission
 
-Admin --> UC2
-Admin --> UC13
-Admin --> UC14
-Admin --> UC15
+== Review Assistance Requests ==
+
+Center -> System : View incoming assistance requests
+System -> DB : Retrieve incoming assistance requests
+DB --> System : Return requests and details
+System --> Center : Display assistance requests and details
+
+Center -> System : Review assistance request
+
+alt Center accepts request
+
+    Center -> System : Accept assistance request
+    System -> DB : Save request acceptance
+    DB --> System : Acceptance saved
+
+else Center rejects request
+
+    Center -> System : Reject assistance request
+    System -> DB : Save request rejection
+    DB --> System : Rejection saved
+
+end
+
+opt Request accepted
+
+    == Assign Worker ==
+
+    Center -> System : Assign appropriate worker to request
+    System -> DB : Save worker assignment
+    DB --> System : Assignment saved
+
+    == View Assigned Request ==
+
+    Worker -> System : View assigned requests
+    System -> DB : Retrieve assigned requests
+    DB --> System : Return assigned request details
+    System --> Worker : Display assigned request details and location
+
+end
 
 @enduml
